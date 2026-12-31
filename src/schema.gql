@@ -1,0 +1,86 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type City {
+  id: ID!
+  name: String!
+  country_code: String!
+}
+
+type Location {
+  id: ID!
+  name: String!
+  description: String!
+  streetAddress: String
+  coords: String
+  cityId: String!
+  categoryId: String
+}
+
+type Category {
+  id: ID!
+  name: String!
+  description: String!
+}
+
+type Query {
+  getAllCities: [City!]!
+  getCityById(id: ID!): City!
+  getCitiesByCountry(country_code: String!): [City!]!
+  getAllLocations: [Location!]!
+  getLocationById(id: ID!): Location!
+  getLocationsByCity(cityId: String!): [Location!]!
+  getAllCategories: [Category!]!
+  getCategoryById(id: ID!): Category!
+}
+
+type Mutation {
+  createCity(input: CreateCityDto!): City!
+  updateCity(id: ID!, input: UpdateCityDto!): City!
+  deleteCity(id: ID!): City!
+  createLocation(input: CreateLocationDto!): Location!
+  updateLocation(id: ID!, input: UpdateLocationDto!): Location!
+  deleteLocation(id: ID!): Location!
+  createCategory(input: CreateCategoryDto!): Category!
+  updateCategory(id: ID!, input: UpdateCategoryDto!): Category!
+  deleteCategory(id: ID!): Category!
+}
+
+input CreateCityDto {
+  name: String!
+  country_code: String!
+}
+
+input UpdateCityDto {
+  name: String
+  country_code: String
+}
+
+input CreateLocationDto {
+  name: String!
+  description: String!
+  streetAddress: String
+  coordinates: String
+  cityId: String!
+  categoryId: String
+}
+
+input UpdateLocationDto {
+  name: String
+  description: String
+  streetAddress: String
+  coordinates: String
+  cityId: String
+  categoryId: String
+}
+
+input CreateCategoryDto {
+  name: String!
+  description: String!
+}
+
+input UpdateCategoryDto {
+  name: String
+  description: String
+}
